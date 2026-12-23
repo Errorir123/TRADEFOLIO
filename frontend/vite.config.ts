@@ -12,6 +12,12 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    fs: {
+      allow: [
+        fileURLToPath(new URL(".", import.meta.url)),
+        fileURLToPath(new URL("../shared", import.meta.url)),
+      ],
+    },
     proxy: {
       "/api": {
         target: "http://127.0.0.1:3001",
